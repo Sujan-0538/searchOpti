@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic RAG — Internal Knowledge Search</title>
+    <meta name="description"
+        content="Production-grade Agentic RAG system with multi-agent pipeline for internal knowledge search.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <span>AgenticRAG</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Documents</h3>
+                <div id="doc-list" class="doc-list">
+                    <div class="doc-empty">No documents indexed</div>
+                </div>
+                <label class="upload-btn" for="file-upload">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17,8 12,3 7,8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Upload Document
+                </label>
+                <input type="file" id="file-upload" accept=".pdf,.txt,.md" style="display:none">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Pipeline</h3>
+                <div class="pipeline-diagram">
+                    <div class="pipe-node" id="pipe-decomposer">
+                        <div class="pipe-dot"></div>
+                        <span>QueryDecomposer</span>
+                    </div>
+                    <div class="pipe-line"></div>
+                    <div class="pipe-node" id="pipe-retriever">
+                        <div class="pipe-dot"></div>
+                        <span>RetrieverAgent</span>
+                    </div>
+                    <div class="pipe-line"></div>
+                    <div class="pipe-node" id="pipe-evaluator">
+                        <div class="pipe-dot"></div>
+                        <span>RelevanceEvaluator</span>
+                    </div>
+                    <div class="pipe-line"></div>
+                    <div class="pipe-node" id="pipe-synthesizer">
+                        <div class="pipe-dot"></div>
+                        <span>AnswerSynthesizer</span>
+                    </div>
+                    <div class="pipe-line"></div>
+                    <div class="pipe-node" id="pipe-verifier">
+                        <div class="pipe-dot"></div>
+                        <span>VerifierAgent</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="main-header">
+                <h1>Internal Knowledge Search</h1>
+                <p>Multi-agent pipeline — grounded answers from your documents</p>
+            </div>
+
+            <div class="chat-area" id="chat-area">
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-icon">🔍</div>
+                    <h2>Ask anything about your documents</h2>
+                    <p>Upload documents, then ask questions. Multiple agents will collaborate to find accurate, grounded
+                        answers.</p>
+                    <div class="example-queries">
+                        <button class="example-query" onclick="fillQuery('What are the key findings?')">What are the key
+                            findings?</button>
+                        <button class="example-query" onclick="fillQuery('Summarize the main topics')">Summarize the
+                            main topics</button>
+                        <button class="example-query" onclick="fillQuery('What decisions were made?')">What decisions
+                            were made?</button>
+                    </div>
+                </div>
+
+                <div id="messages" class="messages"></div>
+            </div>
+
+            <div class="input-container">
+                <div id="upload-status" class="upload-status hidden"></div>
+                <div class="input-bar">
+                    <input type="text" id="query-input" placeholder="Search your knowledge base..." autocomplete="off">
+                    <button id="search-btn" title="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="22,2 15,22 11,13 2,9" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
