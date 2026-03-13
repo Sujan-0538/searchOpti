@@ -61,24 +61,46 @@ searchOpti/
 
 ## Setup
 
-### 1. Clone and create virtual environment
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/Sujan-0538/searchOpti.git
 cd searchOpti
+```
+
+### 2. Create and activate a virtual environment
+
+**On Windows:**
+```cmd
+python -m venv venv
+venv\Scripts\activate
+```
+
+**On macOS and Linux:**
+```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 2. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure API key
+### 4. Configure API key
 
-Create a `.env` file in the project root:
+Copy the example environment file:
+**On Windows:**
+```cmd
+copy .env.example .env
+```
+**On macOS/Linux:**
+```bash
+cp .env.example .env
+```
 
+Edit the `.env` file in the project root to add your API key:
 ```env
 OPENROUTER_API_KEY=sk-or-v1-your-key-here
 OPENROUTER_MODEL=mistralai/mistral-7b-instruct
@@ -88,17 +110,30 @@ Get your API key from [openrouter.ai](https://openrouter.ai/).
 
 > **Note:** The system works without an API key using a `PlaceholderLLM` (returns canned responses). Useful for testing the pipeline without spending tokens.
 
-### 4. Add documents
+### 5. Add documents
 
 Place your PDF, TXT, or MD files in `data/raw/`:
 
+**On Windows:**
+```cmd
+mkdir data\raw
+copy your-document.pdf data\raw\
+```
+
+**On macOS/Linux:**
 ```bash
 mkdir -p data/raw
 cp your-document.pdf data/raw/
 ```
 
-### 5. Run ingestion
+### 6. Run ingestion
 
+**On Windows:**
+```cmd
+python ingest.py
+```
+
+**On macOS/Linux:**
 ```bash
 python3 ingest.py
 ```
@@ -109,6 +144,12 @@ This reads all files from `data/raw/`, chunks them (500 words, 50-word overlap),
 
 ### Web App (recommended)
 
+**On Windows:**
+```cmd
+python app.py
+```
+
+**On macOS/Linux:**
 ```bash
 python3 app.py
 ```
@@ -122,12 +163,24 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
 ### CLI
 
+**On Windows:**
+```cmd
+python orchestrator.py "What is the Apollo program?"
+```
+
+**On macOS/Linux:**
 ```bash
 python3 orchestrator.py "What is the Apollo program?"
 ```
 
 ### Inspect the database
 
+**On Windows:**
+```cmd
+python -c "import chromadb; from config import CHROMA_DB_DIR, COLLECTION_NAME; client = chromadb.PersistentClient(path=CHROMA_DB_DIR); col = client.get_collection(COLLECTION_NAME); print(f'Total chunks: {col.count()}'); data = col.get(include=['documents', 'metadatas']); [(print(f'[{i}] {meta[\"source\"]} chunk={meta[\"chunk_index\"]}  {doc[:80]}...')) for i, (doc, meta) in enumerate(zip(data['documents'], data['metadatas']))]"
+```
+
+**On macOS/Linux:**
 ```bash
 python3 -c "
 import chromadb
